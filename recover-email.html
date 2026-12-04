@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Восстановление — Калькулятор</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="auth-page">
+  <main class="auth-container">
+    <h1 class="auth-title">Восстановление</h1>
+    <p class="auth-text">Укажите вашу почту, зарегистрированную в нашей системе.
+       На неё будет отправлен код восстановления пароля.</p>
+
+    <form id="recoverEmailForm" novalidate>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="Ваша почта">
+      </div>
+
+      <p class="error-msg" id="errorMsg">Введите корректный E-mail</p>
+
+      <div class="auth-actions">
+        <button type="button" class="btn btn-secondary" onclick="location.href='login.html'">Отмена</button>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>
