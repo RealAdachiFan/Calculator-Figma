@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="calc-page">
+  <p class="mode-label" id="modeLabel">Обычный Калькулятор</p>
+
+  <div class="workspace">
+    <h1 class="calc-title">Добро пожаловать в Калькулятор</h1>
+
+    <div class="calc-body">
+      <!-- История -->
+      <aside class="history">
+        <h3>История вычислений</h3>
+        <ul class="history-list" id="historyList"></ul>
+      </aside>
+
+      <div class="calc-main">
+        <div class="display" id="display">0</div>
+
+        <div class="calc-columns">
+          <!-- Сетка: обычный режим -->
+          <div class="keypad standard" id="keypadStandard">
+            <button class="key" data-action="percent">%</button>
+            <button class="key" data-action="ce">CE</button>
+            <button class="key" data-action="clear">C</button>
+            <button class="key" data-action="back">⟵</button>
+
+            <button class="key" data-action="inv">1/x</button>
+            <button class="key" data-action="sqr">x²</button>
+            <button class="key" data-action="sqrt">²√x</button>
+            <button class="key" data-insert="/">÷</button>
+
+            <button class="key digit" data-insert="1">1</button>
+            <button class="key digit" data-insert="2">2</button>
+            <button class="key digit" data-insert="3">3</button>
+            <button class="key" data-action="eval">=</button>
+
+            <button class="key digit" data-insert="4">4</button>
+            <button class="key digit" data-insert="5">5</button>
+            <button class="key digit" data-insert="6">6</button>
+            <button class="key" data-insert="-">-</button>
+
+            <button class="key digit" data-insert="7">7</button>
+            <button class="key digit" data-insert="8">8</button>
+            <button class="key digit" data-insert="9">9</button>
+            <button class="key" data-insert="+">+</button>
+
+            <button class="key danger" data-action="negate">+/−</button>
+            <button class="key digit" data-insert="0">0</button>
+            <button class="key danger" data-insert=",">,</button>
+            <button class="key equals-main" data-action="equals">=</button>
+          </div>
+
+          <!-- Сетка: программный режим -->
+          <div class="keypad programmer hidden" id="keypadProgrammer">
+            <button class="key hex-key" data-insert="A">A</button>
+            <button class="key" data-insert="<<">&lt;&lt;</button>
+            <button class="key" data-insert=">>">&gt;&gt;</button>
+            <button class="key" data-action="clear">C</button>
+            <button class="key" data-action="back">⟵</button>
+
+            <button class="key hex-key" data-insert="B">B</button>
+            <button class="key" data-insert="(">(</button>
+            <button class="key" data-insert=")">)</button>
+            <button class="key" data-insert="%">%</button>
+            <button class="key" data-insert="/">÷</button>
+
+            <button class="key hex-key" data-insert="C">C</button>
+            <button class="key digit" data-insert="1">1</button>
+            <button class="key digit" data-insert="2">2</button>
+            <button class="key digit" data-insert="3">3</button>
+            <button class="key" data-action="eval">=</button>
+
+            <button class="key hex-key" data-insert="D">D</button>
+            <button class="key digit" data-insert="4">4</button>
+            <button class="key digit" data-insert="5">5</button>
+            <button class="key digit" data-insert="6">6</button>
+            <button class="key" data-insert="-">-</button>
+
+            <button class="key hex-key" data-insert="E">E</button>
+            <button class="key digit" data-insert="7">7</button>
+            <button class="key digit" data-insert="8">8</button>
+            <button class="key digit" data-insert="9">9</button>
+            <button class="key" data-insert="+">+</button>
+
+            <button class="key hex-key" data-insert="F">F</button>
+            <button class="key danger" data-action="negate">+/−</button>
+            <button class="key digit" data-insert="0">0</button>
+            <button class="key danger" data-action="noop">,</button>
+            <button class="key equals-main" data-action="equals">=</button>
+          </div>
+
+          <!-- Панель режимов -->
+          <div class="mode-panel">
+            <h3>Выберите режим:</h3>
+            <button class="mode-btn active" id="btnStandard">Обычный</button>
+            <button class="mode-btn" id="btnProgrammer">Программный</button>
+
+            <div class="bases hidden" id="basesPanel">
+              <div class="base-row">
+                <span class="base-name active" data-base="16">HEX</span>
+                <span class="base-value" data-base="16" id="valHex">0</span>
+              </div>
+              <div class="base-row">
+                <span class="base-name" data-base="10">DEC</span>
+                <span class="base-value" data-base="10" id="valDec">0</span>
+              </div>
+              <div class="base-row">
+                <span class="base-name" data-base="8">OCT</span>
+                <span class="base-value" data-base="8" id="valOct">0</span>
+              </div>
+              <div class="base-row">
+                <span class="base-name" data-base="2">BIN</span>
+                <span class="base-value" data-base="2" id="valBin">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>

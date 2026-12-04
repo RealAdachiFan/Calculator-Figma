@@ -1,0 +1,110 @@
+/* ===== Дизайн-токены ===== */
+:root {
+  --bg-page: #F5F5F5;
+  --bg-white: #FFFFFF;
+  --bg-input: #F0F0F2;
+  --bg-display: #EFEFF7;
+  --bg-btn-gray: #D9D9D9;
+  --blue-primary: #0000FF;
+  --blue-digit: #007BFF;
+  --cyan: #17A2B8;
+  --red: #FF0000;
+  --green: #2ECC55;
+  --yellow-active: #FFFF00;
+  --text-main: #000;
+  --text-placeholder: #A0A0A5;
+  --text-muted: #999;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+body { font-family: Arial, Helvetica, sans-serif; color: var(--text-main); }
+a { color: var(--text-main); }
+button { border: none; cursor: pointer; font-family: inherit; }
+input { border: none; outline: none; font-family: inherit; }
+input::placeholder { color: var(--text-placeholder); font-size: 16px; }
+
+/* ===== Общие компоненты ===== */
+.field { margin-bottom: 25px; }
+.field label { display: block; font-size: 15px; margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 40px; padding: 0 10px;
+  background: var(--bg-input); font-size: 16px;
+}
+.error-msg {
+  display: none; color: var(--red); font-size: 16px;
+  text-align: center; margin: 15px 0;
+}
+.error-msg.visible { display: block; }
+
+.btn { height: 44px; font-size: 16px; }
+.btn-primary { background: var(--blue-primary); color: #fff; min-width: 120px; }
+.btn-secondary { background: var(--bg-btn-gray); color: #fff; min-width: 100px; }
+.text-link { display: block; text-align: right; font-size: 14px; margin-top: 12px; }
+
+/* ===== Auth-страницы (мобильный layout) ===== */
+.auth-page { background: var(--bg-white); }
+.auth-container { max-width: 375px; margin: 0 auto; padding: 40px 30px; }
+.auth-title { font-size: 32px; font-weight: normal; margin-bottom: 35px; }
+.auth-title.center { text-align: center; }
+.auth-text { font-size: 20px; line-height: 1.4; margin-bottom: 35px; }
+.auth-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+.auth-actions.single { justify-content: flex-end; }
+
+/* ===== Калькулятор ===== */
+.calc-page { background: var(--bg-page); min-height: 100vh; padding: 10px; }
+.mode-label { font-size: 12px; color: var(--text-muted); margin: 0 0 8px 8px; }
+.workspace { background: var(--bg-white); max-width: 760px; margin: 0 auto; padding: 25px 20px; min-height: 520px; }
+.calc-title { color: var(--cyan); font-size: 28px; font-weight: normal; text-align: center; margin-bottom: 25px; }
+
+.calc-body { display: flex; gap: 20px; }
+.history { width: 110px; flex-shrink: 0; }
+.history h3 { color: var(--cyan); font-size: 13px; margin-bottom: 8px; }
+.history-list {
+  background: var(--bg-display); height: 300px; overflow-y: auto;
+  font-size: 12px; padding: 6px; list-style: none;
+}
+.history-list li { margin-bottom: 6px; word-break: break-all; }
+
+.calc-main { flex: 1; }
+.display {
+  background: var(--bg-display); height: 45px; line-height: 45px;
+  font-size: 22px; text-align: right; padding: 0 12px;
+  overflow: hidden; white-space: nowrap; margin-bottom: 25px;
+}
+.display.error { color: var(--red); }
+
+.calc-columns { display: flex; gap: 30px; flex-wrap: wrap; }
+
+/* Сетки кнопок */
+.keypad { display: grid; gap: 10px; }
+.keypad.standard { grid-template-columns: repeat(4, 48px); }
+.keypad.programmer { grid-template-columns: repeat(5, 48px); }
+.key {
+  width: 48px; height: 40px; font-size: 16px;
+  background: var(--bg-btn-gray); color: #000;
+}
+.key.digit { background: var(--blue-digit); }
+.key.danger { background: var(--red); }
+.key.equals-main { background: var(--green); }
+.key:disabled { opacity: .4; cursor: default; }
+
+/* Панель режимов */
+.mode-panel h3 { color: var(--cyan); font-size: 22px; font-weight: normal; margin-bottom: 15px; }
+.mode-btn {
+  display: block; width: 195px; height: 35px; margin-bottom: 15px;
+  background: var(--bg-btn-gray); font-size: 17px; text-align: left; padding-left: 45px;
+  position: relative;
+}
+.mode-btn::before { content: "\2261"; position: absolute; left: 12px; font-size: 22px; }
+.mode-btn.active { color: var(--yellow-active); }
+
+.bases { margin-top: 10px; }
+.base-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.base-name { font-size: 20px; width: 55px; }
+.base-name.active { color: var(--yellow-active); }
+.base-value {
+  background: var(--bg-display); width: 140px; height: 28px;
+  line-height: 28px; padding: 0 8px; font-size: 14px;
+  overflow: hidden; cursor: pointer;
+}
+.hidden { display: none !important; }
