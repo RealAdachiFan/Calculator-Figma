@@ -1,0 +1,41 @@
+<div class="auth-card">
+  @if (state.hasEmail()) {
+    <h1 class="auth-title left">Восстановление</h1>
+
+    <p class="auth-text">Введите код восстановления, полученный на вашу почту.</p>
+
+    <label class="field">
+      <span>Код восстановления</span>
+      <input
+        type="text"
+        placeholder="Код восстановления"
+        [value]="code()"
+        (input)="setCode($any($event.target).value)"
+      />
+    </label>
+
+    @if (error()) {
+      <p class="form-error">{{ error() }}</p>
+    } @else if (info()) {
+      <p class="form-success">{{ info() }}</p>
+    }
+
+    <div class="auth-actions between">
+      <button type="button" class="btn secondary" (click)="cancel()">Отмена</button>
+      <button type="button" class="btn" (click)="submit()">Войти</button>
+    </div>
+    <div class="auth-links">
+      <button type="button" class="link" (click)="sendAgain()">Переправить код</button>
+    </div>
+
+    <div class="demo-hint">
+      Демо-режим (бэкенд не подключён): ваш код — <b>{{ demoCode() }}</b>
+    </div>
+  } @else {
+    <h1 class="auth-title left">Восстановление</h1>
+    <p class="auth-text">Запрос на восстановление не найден.</p>
+    <div class="auth-actions">
+      <a class="btn" routerLink="/recovery">Оформить запрос</a>
+    </div>
+  }
+</div>

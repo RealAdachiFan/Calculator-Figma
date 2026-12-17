@@ -1,0 +1,263 @@
+.calc-page {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.calc-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.08);
+  padding: 28px 32px 36px;
+  display: grid;
+  gap: 22px 28px;
+  grid-template-columns: 250px minmax(0, 1fr) 290px;
+  grid-template-areas:
+    'history head  modes'
+    'history disp  modes'
+    'history keys  modes';
+  align-content: start;
+}
+
+/* ---------- История ---------- */
+
+.history-block {
+  grid-area: history;
+  min-width: 0;
+}
+
+.history-title {
+  color: var(--accent);
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.history-box {
+  background: #f2f3f6;
+  border-radius: 4px;
+  min-height: 150px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #565b61;
+}
+
+.history-item {
+  padding: 3px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item b {
+  color: #1c1c1e;
+  font-weight: 600;
+}
+
+.history-empty {
+  color: #9aa0a6;
+  font-style: italic;
+}
+
+/* ---------- Заголовок и дисплей ---------- */
+
+.calc-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.calc-title {
+  color: var(--accent);
+  font-size: 2.05rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.calc-display-wrap {
+  grid-area: disp;
+}
+
+.display {
+  background: #eef0f4;
+  border-radius: var(--radius);
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* ---------- Клавиатура ---------- */
+
+.keypad-wrap {
+  grid-area: keys;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: max-content;
+}
+
+.key-row {
+  display: grid;
+  grid-template-columns: repeat(4, 66px);
+  gap: 11px;
+}
+
+.keypad-5 .key-row {
+  grid-template-columns: repeat(5, 58px);
+}
+
+.key {
+  height: 54px;
+  font-size: 1.2rem;
+  color: #111;
+  background: var(--key-fn);
+}
+
+.key:hover {
+  filter: brightness(0.94);
+}
+
+.key:active {
+  filter: brightness(0.88);
+}
+
+.key.num {
+  background: var(--key-num);
+}
+
+.key.warn {
+  background: var(--key-warn);
+}
+
+.key.eq {
+  background: var(--key-eq);
+  font-weight: 700;
+}
+
+/* ---------- Режимы ---------- */
+
+.modes-block {
+  grid-area: modes;
+  align-self: start;
+  padding-top: 6px;
+}
+
+.modes-title {
+  color: var(--accent);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 18px;
+  margin-bottom: 14px;
+  background: var(--btn-gray-bg);
+  color: #111;
+  font-size: 1.3rem;
+}
+
+.mode-btn:hover {
+  background: var(--btn-gray-hover);
+}
+
+.mode-btn.active {
+  color: var(--yellow);
+}
+
+.mode-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* ---------- Системы счисления ---------- */
+
+.bases {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.base-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.base-label {
+  width: 44px;
+  font-size: 1.05rem;
+  color: #111;
+}
+
+.base-row.active .base-label {
+  color: var(--orange);
+}
+
+.base-field {
+  flex: 1;
+  min-height: 34px;
+  background: var(--input-bg);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 0.95rem;
+  color: #333;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 980px) {
+  .calc-card {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'disp'
+      'keys'
+      'modes'
+      'history';
+  }
+
+  .keypad {
+    width: 100%;
+  }
+
+  .key-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .keypad-5 .key-row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .key {
+    height: 52px;
+  }
+
+  .history-box {
+    max-height: 200px;
+  }
+}

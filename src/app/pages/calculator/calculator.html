@@ -1,0 +1,81 @@
+<div class="calc-page">
+  <div class="calc-card">
+    <!-- История вычислений -->
+    <section class="history-block">
+      <h3 class="history-title">История вычислений</h3>
+      <div class="history-box">
+        @if (history().length) {
+          @for (item of history(); track $index) {
+            <div class="history-item">
+              <span>{{ item.expr }} =</span><b> {{ item.result }}</b>
+            </div>
+          }
+        } @else {
+          <div class="history-empty">Пока пусто</div>
+        }
+      </div>
+    </section>
+
+    <!-- Заголовок -->
+    <section class="calc-head">
+      <h1 class="calc-title">Добро пожаловать в Калькулятор</h1>
+    </section>
+
+    <!-- Дисплей -->
+    <section class="calc-display-wrap">
+      <div class="display">{{ display() }}</div>
+    </section>
+
+    <!-- Клавиатура -->
+    <section class="keypad-wrap">
+      <div class="keypad" [class.keypad-5]="mode() === 'program'">
+        @for (row of keys(); track $index) {
+          <div class="key-row">
+            @for (k of row; track k.label + k.action) {
+              <button type="button" class="key {{ k.type }}" (click)="onKey(k)">
+                {{ k.label }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Выбор режима -->
+    <aside class="modes-block">
+      <h3 class="modes-title">Выберите режим:</h3>
+
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode() === 'normal'"
+        (click)="setMode('normal')"
+      >
+        <span class="mode-icon">☰</span><span>Обычный</span>
+      </button>
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode() === 'program'"
+        (click)="setMode('program')"
+      >
+        <span class="mode-icon">☰</span><span>Программный</span>
+      </button>
+
+      @if (mode() === 'program') {
+        <div class="bases">
+          @for (b of bases; track b) {
+            <div
+              class="base-row"
+              [class.active]="activeBase() === b"
+              (click)="switchBase(b)"
+            >
+              <span class="base-label">{{ b }}</span>
+              <span class="base-field">{{ baseValue(b) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="auth-card">
+  <h1 class="auth-title">Войдите в уже существующий аккаунт</h1>
+
+  <label class="field">
+    <span>Логин</span>
+    <input
+      type="text"
+      placeholder="Ваш логин"
+      [value]="login()"
+      (input)="setField('login', $any($event.target).value)"
+    />
+  </label>
+
+  <label class="field">
+    <span>Пароль</span>
+    <input
+      type="password"
+      placeholder="Ваш пароль"
+      [value]="password()"
+      (input)="setField('password', $any($event.target).value)"
+    />
+  </label>
+
+  @if (error()) {
+    <p class="form-error">{{ error() }}</p>
+  }
+
+  <div class="auth-actions">
+    <button type="button" class="btn" (click)="submit()">Войти</button>
+  </div>
+  <div class="auth-links">
+    <a class="link" routerLink="/recovery">Я забыл пароль</a>
+  </div>
+</div>
