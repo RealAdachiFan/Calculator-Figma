@@ -1,0 +1,11 @@
+<header class="topbar">
+  <span class="topbar-title">{{ pageTitle.title() }}</span>
+  <nav class="topbar-nav">
+    <a routerLink="/login" routerLinkActive="active">Войти</a>
+    <a routerLink="/register" routerLinkActive="active">Регистрация</a>
+  </nav>
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>

@@ -1,0 +1,27 @@
+<div class="auth-card">
+  <h1 class="auth-title left">Восстановление</h1>
+
+  <p class="auth-text">
+    Укажите вашу почту, зарегистрированную в нашей системе. На неё будет отправлен код
+    восстановления пароля.
+  </p>
+
+  <label class="field">
+    <span>E-mail</span>
+    <input
+      type="email"
+      placeholder="Ваша почта"
+      [value]="email()"
+      (input)="setEmail($any($event.target).value)"
+    />
+  </label>
+
+  @if (error()) {
+    <p class="form-error">{{ error() }}</p>
+  }
+
+  <div class="auth-actions between">
+    <button type="button" class="btn secondary" (click)="cancel()">Отмена</button>
+    <button type="button" class="btn" (click)="submit()">Отправить</button>
+  </div>
+</div>
