@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Calculator2.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SQL-скрипты создания БД и таблиц (единый источник схемы,
+         применяются при старте — Services/DatabaseInitializer.cs) -->
+    <EmbeddedResource Include="..\..\scripts\database\01_create_database.sql">
+      <Link>Database\01_create_database.sql</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\scripts\database\02_create_tables.sql">
+      <Link>Database\02_create_tables.sql</Link>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
